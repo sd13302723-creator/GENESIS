@@ -37,11 +37,14 @@ jobs:
 
       - name: Install Android SDK 34 and build-tools 34.0.0
         run: |
+          set -e
           SDK_DIR=$HOME/.buildozer/android/platform/android-sdk
-          mkdir -p $SDK_DIR/cmdline-tools
-          curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
-          unzip -q /tmp/cmdtools.zip -d $SDK_DIR/cmdline-tools
+          mkdir -p $SDK_DIR/cmdline-tools $SDK_DIR/tools
+          curl -fSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+          unzip -oq /tmp/cmdtools.zip -d $SDK_DIR/cmdline-tools
+          rm -rf $SDK_DIR/cmdline-tools/latest
           mv $SDK_DIR/cmdline-tools/cmdline-tools $SDK_DIR/cmdline-tools/latest
+          ln -sfn $SDK_DIR/cmdline-tools/latest/bin $SDK_DIR/tools/bin
           yes | $SDK_DIR/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_DIR --licenses > /dev/null
           $SDK_DIR/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_DIR "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
