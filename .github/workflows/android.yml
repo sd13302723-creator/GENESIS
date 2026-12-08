@@ -46,7 +46,10 @@ jobs:
           unzip -oq /tmp/cmdtools.zip -d $SDK_DIR/cmdline-tools
           rm -rf $SDK_DIR/cmdline-tools/latest
           mv $SDK_DIR/cmdline-tools/cmdline-tools $SDK_DIR/cmdline-tools/latest
-          ln -sfn $SDK_DIR/cmdline-tools/latest/bin $SDK_DIR/tools/bin
+          rm -f "$SDK_DIR/tools/bin"
+          mkdir -p "$SDK_DIR/tools/bin"
+          printf '%s\n' '#!/usr/bin/env bash' 'exec "/home/runner/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager" "$@"' > "$SDK_DIR/tools/bin/sdkmanager"
+          chmod +x "$SDK_DIR/tools/bin/sdkmanager"
           yes | $SDK_DIR/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_DIR --licenses > /dev/null
           $SDK_DIR/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_DIR "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
