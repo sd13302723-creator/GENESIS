@@ -49,8 +49,13 @@ jobs:
           $SDK_DIR/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_DIR "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build Android AAB with Buildozer
+        env:
+          ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
+          ANDROIDNDK: /home/runner/.buildozer/android/platform/android-ndk-r28c
+          ANDROIDAPI: "34"
+          ANDROIDMINAPI: "24"
         run: |
-          buildozer android release aab
+          buildozer -v android release aab
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
