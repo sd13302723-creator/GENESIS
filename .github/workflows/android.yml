@@ -36,6 +36,8 @@ jobs:
           python tests/test_mvp_core.py
 
       - name: Install Android SDK 34 and build-tools 34.0.0
+        env:
+          JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
         run: |
           set -e
           SDK_DIR=$HOME/.buildozer/android/platform/android-sdk
@@ -50,6 +52,7 @@ jobs:
 
       - name: Build Android AAB with Buildozer
         env:
+          JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
           ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
           ANDROIDNDK: /home/runner/.buildozer/android/platform/android-ndk-r28c
           ANDROIDAPI: "34"
