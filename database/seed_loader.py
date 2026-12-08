@@ -1,3 +1,4 @@
+from typing import Dict
 import sqlite3
 from typing import List, Tuple
 
