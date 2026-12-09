@@ -61,7 +61,7 @@ jobs:
           ANDROIDAPI: "36"
           ANDROIDMINAPI: "24"
         run: |
-          buildozer -v android release aab
+          buildozer -v android release
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
